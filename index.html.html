@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>봉사자 여정지도 - 공대생의 설거지 잔혹사</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;700&display=swap');
+        
+        body {
+            font-family: 'Pretendard', sans-serif;
+            background-color: #f0f2f5;
+        }
+
+        .journey-step {
+            min-height: 320px;
+            transition: all 0.3s ease;
+        }
+
+        .journey-step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .emotion-path {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: dash 3s ease-in-out forwards;
+        }
+
+        @keyframes dash {
+            to { stroke-dashoffset: 0; }
+        }
+
+        .low-pulse {
+            animation: pulse-red 2s infinite;
+        }
+
+        @keyframes pulse-red {
+            0% { r: 6; opacity: 1; }
+            100% { r: 15; opacity: 0; }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-10">
+
+    <div class="max-w-7xl mx-auto">
+        <!-- 상단 헤더: 봉사자 페르소나 및 시나리오 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+            <!-- 봉사자 페르소나 -->
+            <div class="bg-slate-800 p-6 rounded-2xl border-l-8 border-indigo-500 shadow-lg text-white">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-indigo-500 rounded-lg flex items-center justify-center text-white mr-4">
+                        <i class="fas fa-microchip text-xl"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold">봉사자: 김공대 (23)</h2>
+                        <p class="text-xs text-indigo-300">컴퓨터공학 전공 / 시스템 최적화 덕후</p>
+                    </div>
+                </div>
+                <ul class="space-y-2 text-sm text-slate-300">
+                    <li class="flex items-start"><i class="fas fa-wrench mt-1 mr-2 text-indigo-400"></i> 단순 반복 노동에서 '지능의 낭비'를 느끼면 급격히 에너지가 소모됨</li>
+                    <li class="flex items-start"><i class="fas fa-exclamation-triangle mt-1 mr-2 text-indigo-400"></i> 비효율적인 동선과 병목 현상을 보면 "디버깅"하고 싶어 참지 못함</li>
+                    <li class="flex items-start"><i class="fas fa-lightbulb mt-1 mr-2 text-indigo-400"></i> 사회 문제도 데이터와 시스템으로 해결 가능하다고 믿는 기술 낙관주의자</li>
+                </ul>
+            </div>
+
+            <!-- 시나리오 -->
+            <div class="bg-white p-6 rounded-2xl border-l-8 border-amber-500 shadow-md">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-amber-500 rounded-lg flex items-center justify-center text-white mr-4">
+                        <i class="fas fa-sink"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800">시나리오: 대규모 급식소 설거지</h2>
+                        <p class="text-xs text-amber-600">수동 프로세스의 한계를 경험하는 단순 노동 봉사</p>
+                    </div>
+                </div>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    지역 무료 급식소에서 몰려드는 식판을 닦는 임무를 맡음. 체계 없는 배분과 비효율적인 세척 동선, 낭비되는 물과 세제를 보며 '공학적 고통'을 겪는 중.
+                </p>
+            </div>
+        </div>
+
+        <!-- 여정 단계 -->
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+            <!-- Step 1 -->
+            <div class="journey-step bg-white p-6 rounded-t-2xl border-t border-x border-slate-200">
+                <div class="text-indigo-500 mb-3 text-lg font-bold">01. 투입 및 관찰</div>
+                <h3 class="font-bold text-slate-800 mb-2">초기 상태 분석</h3>
+                <div class="text-xs text-slate-500 space-y-3">
+                    <p>• 산더미처럼 쌓인 식판 큐(Queue) 확인</p>
+                    <p>• 고무장갑 착용 및 위치 선정</p>
+                    <div class="bg-indigo-50 p-3 rounded-lg border border-indigo-100 text-indigo-700 italic">
+                        "잔반 분리부터 세척까지 파이프라인(Pipeline)이 엉망인데?"
+                    </div>
+                </div>
+            </div>
+            <!-- Step 2 -->
+            <div class="journey-step bg-white p-6 rounded-t-2xl border-t border-x border-slate-200">
+                <div class="text-indigo-500 mb-3 text-lg font-bold">02. 반복 세척</div>
+                <h3 class="font-bold text-slate-800 mb-2">병목 현상 발생</h3>
+                <div class="text-xs text-slate-500 space-y-3">
+                    <p>• 똑같은 동작의 무한 루프(Infinite Loop)</p>
+                    <p>• 건조 공간 부족으로 전체 프로세스 정지</p>
+                    <div class="bg-red-50 p-3 rounded-lg border border-red-100 text-red-700 font-bold">
+                        "이건 인간 매크로잖아... 내 CPU(두뇌)가 아까워."
+                    </div>
+                </div>
+            </div>
+            <!-- Step 3 -->
+            <div class="journey-step bg-white p-6 rounded-t-2xl border-t border-x border-slate-200">
+                <div class="text-indigo-500 mb-3 text-lg font-bold">03. 자원 낭비 목격</div>
+                <h3 class="font-bold text-slate-800 mb-2">시스템 결함 인지</h3>
+                <div class="text-xs text-slate-500 space-y-3">
+                    <p>• 과도한 세제 사용 및 물 낭비 관찰</p>
+                    <p>• 수동 세척의 불균일한 퀄리티 확인</p>
+                    <div class="bg-amber-50 p-3 rounded-lg border border-amber-100 text-amber-700 italic">
+                        "센서 하나만 달아도 물 사용량 40%는 줄일 수 있을 텐데..."
+                    </div>
+                </div>
+            </div>
+            <!-- Step 4 -->
+            <div class="journey-step bg-white p-6 rounded-t-2xl border-t border-x border-slate-200">
+                <div class="text-indigo-500 mb-3 text-lg font-bold">04. 대안 구상</div>
+                <h3 class="font-bold text-slate-800 mb-2">최적화 알고리즘</h3>
+                <div class="text-xs text-slate-500 space-y-3">
+                    <p>• 1인당 최적 세척 동선 설계</p>
+                    <p>• 식판 적재 방식의 LIFO -> FIFO 변경 제안</p>
+                    <div class="bg-emerald-50 p-3 rounded-lg border border-emerald-100 text-emerald-700 font-bold">
+                        "관리자님, 적재 순서만 바꿔도 처리 속도가 1.5배 빨라집니다."
+                    </div>
+                </div>
+            </div>
+            <!-- Step 5 -->
+            <div class="journey-step bg-white p-6 rounded-t-2xl border-t border-x border-slate-200">
+                <div class="text-indigo-500 mb-3 text-lg font-bold">05. 종료 및 아쉬움</div>
+                <h3 class="font-bold text-slate-800 mb-2">로그 분석 및 회고</h3>
+                <div class="text-xs text-slate-500 space-y-3">
+                    <p>• 허리 통증과 낮은 심적 보람</p>
+                    <p>• '문제 해결' 없는 봉사에 대한 회의감</p>
+                    <div class="bg-slate-50 p-3 rounded-lg border border-slate-100 text-slate-700 italic">
+                        "오늘 내가 한 건 봉사가 아니라 저사양 연산 작업이었어."
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 감정 및 몰입도 곡선 -->
+        <div class="relative bg-slate-900 border-x border-b border-slate-700 rounded-b-2xl overflow-hidden h-56 shadow-inner">
+            <div class="absolute top-4 left-6 text-slate-500 text-xs font-mono uppercase tracking-widest">Logic vs Emotion Level</div>
+            <svg viewBox="0 0 1000 200" class="w-full h-full">
+                <!-- Grid Lines -->
+                <line x1="0" y1="150" x2="1000" y2="150" stroke="#1e293b" stroke-width="1" />
+                <line x1="0" y1="100" x2="1000" y2="100" stroke="#1e293b" stroke-width="1" stroke-dasharray="5,5" />
+                <line x1="0" y1="50" x2="1000" y2="50" stroke="#1e293b" stroke-width="1" />
+
+                <!-- Path -->
+                <path d="M 100,80 L 300,170 L 500,150 L 700,60 L 900,130" 
+                      fill="none" 
+                      stroke="#6366f1" 
+                      stroke-width="5" 
+                      stroke-linecap="round"
+                      class="emotion-path" />
+
+                <!-- Points -->
+                <circle cx="100" cy="80" r="5" fill="#6366f1" />
+                <circle cx="300" cy="170" r="7" fill="#ef4444" /> <!-- Critical Low: Human Macro -->
+                <circle cx="300" cy="170" r="7" fill="#ef4444" class="low-pulse" />
+                <circle cx="500" cy="150" r="5" fill="#f59e0b" />
+                <circle cx="700" cy="60" r="5" fill="#10b981" /> <!-- Peak: Intellectual stimulation -->
+                <circle cx="900" cy="130" r="5" fill="#94a3b8" />
+
+                <!-- Labels -->
+                <text x="80" y="70" font-size="11" fill="#94a3b8">분석 모드 ON</text>
+                <text x="240" y="190" font-size="11" fill="#f87171" font-weight="bold">단순 반복의 늪 (Low)</text>
+                <text x="450" y="130" font-size="11" fill="#f59e0b">비효율에 대한 분노</text>
+                <text x="660" y="45" font-size="11" fill="#34d399" font-weight="bold">최적화 설계 (Recovery)</text>
+                <text x="860" y="160" font-size="11" fill="#94a3b8">공허한 종료</text>
+            </svg>
+        </div>
+
+        <!-- 하단 분석 결과 -->
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <h4 class="text-red-600 font-bold mb-4 flex items-center">
+                    <i class="fas fa-bug mr-2"></i> 시스템 버그 (Pain Points)
+                </h4>
+                <div class="space-y-3 text-sm text-slate-600">
+                    <p class="flex items-center"><span class="w-2 h-2 bg-red-400 rounded-full mr-2"></span> <strong>병목 현상:</strong> 세척 속도보다 건조/적재 속도가 느려 전체 대기 시간 증가</p>
+                    <p class="flex items-center"><span class="w-2 h-2 bg-red-400 rounded-full mr-2"></span> <strong>자원 낭비:</strong> 센서 부재로 인해 식판 한 개당 필요 이상의 물과 세제 소모</p>
+                    <p class="flex items-center"><span class="w-2 h-2 bg-red-400 rounded-full mr-2"></span> <strong>휴먼 에러:</strong> 육체적 피로도로 인해 후반부 세척 퀄리티 급격히 저하</p>
+                </div>
+            </div>
+            <div class="bg-slate-800 p-6 rounded-2xl shadow-lg text-white">
+                <h4 class="text-emerald-400 font-bold mb-4 flex items-center">
+                    <i class="fas fa-code-branch mr-2"></i> 패치 제안 (Opportunities)
+                </h4>
+                <div class="space-y-3 text-sm text-slate-300">
+                    <p class="flex items-center"><span class="w-2 h-2 bg-emerald-400 rounded-full mr-2"></span> <strong>프로세스 리팩토링:</strong> 식판 이동 동선을 'U'자형으로 재설계하여 충돌 방지</p>
+                    <p class="flex items-center"><span class="w-2 h-2 bg-emerald-400 rounded-full mr-2"></span> <strong>스마트 봉사 도입:</strong> 단순 설거지 대신 '자동 세척기 모니터링 및 유지보수' 역할 부여</p>
+                    <p class="flex items-center"><span class="w-2 h-2 bg-emerald-400 rounded-full mr-2"></span> <strong>결론:</strong> 공대생은 손이 아니라 '머리'를 쓸 수 있을 때 봉사에 잔류함</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
